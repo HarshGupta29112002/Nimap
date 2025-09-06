@@ -5,7 +5,6 @@ from .serializers import (
     ProjectSerializer, ProjectCreateSerializer
 )
 
-# Client APIs
 class ClientViewSet(viewsets.ModelViewSet):
     queryset = Client.objects.all()
     permission_classes = [permissions.IsAuthenticated]
@@ -17,9 +16,8 @@ class ClientViewSet(viewsets.ModelViewSet):
             return ClientDetailSerializer
         elif self.action == "create":
             return ClientCreateSerializer
-        return ClientCreateSerializer  # For update
+        return ClientCreateSerializer 
 
-# Project creation under client
 class ProjectCreateView(generics.CreateAPIView):
     serializer_class = ProjectCreateSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -29,7 +27,6 @@ class ProjectCreateView(generics.CreateAPIView):
         context["client_id"] = self.kwargs["client_id"]
         return context
 
-# Projects assigned to logged-in user
 class UserProjectsView(generics.ListAPIView):
     serializer_class = ProjectSerializer
     permission_classes = [permissions.IsAuthenticated]

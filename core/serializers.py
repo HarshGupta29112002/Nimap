@@ -7,7 +7,6 @@ class UserSimpleSerializer(serializers.ModelSerializer):
         model = User
         fields = ["id", "username"]
 
-# Project Serializer for listing
 class ProjectSerializer(serializers.ModelSerializer):
     client = serializers.CharField(source="client.client_name", read_only=True)
     users = UserSimpleSerializer(many=True, read_only=True)
@@ -17,7 +16,6 @@ class ProjectSerializer(serializers.ModelSerializer):
         model = Project
         fields = ["id", "project_name", "client", "users", "created_at", "created_by"]
 
-# Create Project with single user input
 class ProjectCreateSerializer(serializers.ModelSerializer):
     user = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True)
     users = UserSimpleSerializer(many=True, read_only=True)
@@ -44,14 +42,12 @@ class ProjectCreateSerializer(serializers.ModelSerializer):
     
 
 class ProjectNestedSerializer(serializers.ModelSerializer):
-    name = serializers.CharField(source='project_name')  # rename project_name to name
+    name = serializers.CharField(source='project_name') 
 
     class Meta:
         model = Project
         fields = ['id', 'name']
 
-
-# Client serializers
 class ClientListSerializer(serializers.ModelSerializer):
     created_by = serializers.StringRelatedField(read_only=True)
 
